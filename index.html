@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Tournament Registration</title>
+    
+    <style>
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           CONTAINER
+           ======================================== */
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           HEADER
+           ======================================== */
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b00 0%, #ff0844 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(255, 8, 68, 0.3);
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        /* ========================================
+           REGISTRATION SECTION
+           ======================================== */
+
+        .registration-section {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ff6b00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cccccc;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           FORM STYLES
+           ======================================== */
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ff6b00;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            padding: 15px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            background: rgba(10, 10, 10, 0.6);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b00;
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        .form-group input::placeholder {
+            color: #888888;
+        }
+
+        /* ========================================
+           SUBMIT BUTTON
+           ======================================== */
+
+        .submit-btn {
+            padding: 18px;
+            background: linear-gradient(135deg, #ff6b00 0%, #ff0844 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 8, 68, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 8, 68, 0.6);
+            background: linear-gradient(135deg, #ff7b10 0%, #ff1854 100%);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           CONFIRMATION SECTION
+           ======================================== */
+
+        .confirmation-section {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        /* Hidden class for toggling visibility */
+        .hidden {
+            display: none;
+        }
+
+        /* ========================================
+           CONGRATULATIONS MESSAGE
+           ======================================== */
+
+        .congrats-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1) 0%, rgba(0, 200, 0, 0.1) 100%);
+            border-radius: 10px;
+            border: 2px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #00ff00;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .congrats-message h2 {
+            font-size: 2rem;
+            color: #00ff00;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .congrats-message p {
+            color: #cccccc;
+            font-size: 1rem;
+        }
+
+        /* ========================================
+           REGISTRATION DETAILS
+           ======================================== */
+
+        .registration-details {
+            background: rgba(10, 10, 10, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 107, 0, 0.3);
+        }
+
+        .registration-details h3 {
+            font-size: 1.3rem;
+            color: #ff6b00;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .status-pending {
+            color: #ffaa00;
+            background: rgba(255, 170, 0, 0.1);
+            padding: 5px 12px;
+            border-radius: 5px;
+        }
+
+        /* ========================================
+           SCREENSHOT NOTICE
+           ======================================== */
+
+        .screenshot-notice {
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.15) 0%, rgba(255, 107, 0, 0.15) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 170, 0, 0.4);
+        }
+
+        .screenshot-notice p {
+            font-size: 1rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .screenshot-notice strong {
+            color: #ffaa00;
+        }
+
+        /* ========================================
+           SOCIAL MEDIA SECTION
+           ======================================== */
+
+        .social-media-section {
+            background: rgba(10, 10, 10, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 107, 0, 0.3);
+        }
+
+        .social-media-section h3 {
+            font-size: 1.3rem;
+            color: #ff6b00;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .social-instruction {
+            text-align: center;
+            color: #cccccc;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .social-instruction strong {
+            color: #ffffff;
+        }
+
+        /* ========================================
+           SOCIAL BUTTONS
+           ======================================== */
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Individual Social Media Colors */
+        .whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        }
+
+        .whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .instagram {
+            background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+        }
+
+        .instagram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(221, 42, 123, 0.5);
+        }
+
+        .facebook {
+            background: linear-gradient(135deg, #1877f2 0%, #0d5dbf 100%);
+        }
+
+        .facebook:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(24, 119, 242, 0.5);
+        }
+
+        .tiktok {
+            background: linear-gradient(135deg, #000000 0%, #ee1d52 50%, #69c9d0 100%);
+        }
+
+        .tiktok:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(238, 29, 82, 0.5);
+        }
+
+        .snapchat {
+            background: linear-gradient(135deg, #fffc00 0%, #f7d21d 100%);
+            color: #000000;
+        }
+
+        .snapchat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 252, 0, 0.5);
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #888888;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN - MOBILE
+           ======================================== */
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .logo p {
+                font-size: 0.85rem;
+            }
+
+            .registration-section,
+            .confirmation-section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .congrats-message h2 {
+                font-size: 1.6rem;
+            }
+
+            .success-icon {
+                font-size: 3rem;
+            }
+
+            .form-group input {
+                padding: 12px;
+            }
+
+            .submit-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .detail-value {
+                word-break: break-all;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.7rem;
+                letter-spacing: 2px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+            }
+
+            .registration-section,
+            .confirmation-section {
+                padding: 15px;
+            }
+
+            .screenshot-notice,
+            .registration-details,
+            .social-media-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <h1>🔥 FREE FIRE</h1>
+                <p>TOURNAMENT 2026</p>
+            </div>
+        </header>
+
+        <!-- Registration Form Section (Initially Visible) -->
+        <div id="registrationSection" class="registration-section">
+            <h2 class="section-title">Player Registration</h2>
+            <p class="subtitle">Fill in your details to join the tournament</p>
+            
+            <form id="registrationForm" class="registration-form">
+                <!-- Player Name Field -->
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input 
+                        type="text" 
+                        id="playerName" 
+                        name="playerName" 
+                        placeholder="Enter your in-game name" 
+                        required
+                    >
+                </div>
+
+                <!-- Free Fire UID Field -->
+                <div class="form-group">
+                    <label for="freeFireUID">Free Fire UID</label>
+                    <input 
+                        type="text" 
+                        id="freeFireUID" 
+                        name="freeFireUID" 
+                        placeholder="Enter your UID (e.g., 1234567890)" 
+                        required
+                        pattern="[0-9]{10,12}"
+                        title="Please enter a valid UID (10-12 digits)"
+                    >
+                </div>
+
+                <!-- Phone Number Field -->
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        name="phoneNumber" 
+                        placeholder="Enter your phone number" 
+                        required
+                        pattern="[0-9]{10,15}"
+                        title="Please enter a valid phone number (10-15 digits)"
+                    >
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    Register Now 🎮
+                </button>
+            </form>
+        </div>
+
+        <!-- Confirmation Section (Initially Hidden) -->
+        <div id="confirmationSection" class="confirmation-section hidden">
+            <!-- Congratulations Message -->
+            <div class="congrats-message">
+                <div class="success-icon">✓</div>
+                <h2>Congratulations!</h2>
+                <p>You have successfully registered for the tournament</p>
+            </div>
+
+            <!-- Registration Details -->
+            <div class="registration-details">
+                <h3>Registration Details</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Player Name:</span>
+                    <span class="detail-value" id="displayPlayerName"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Free Fire UID:</span>
+                    <span class="detail-value" id="displayUID"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Phone Number:</span>
+                    <span class="detail-value" id="displayPhone"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Registration Status:</span>
+                    <span class="detail-value status-pending">✓ Pending Confirmation</span>
+                </div>
+            </div>
+
+            <!-- Screenshot Instructions -->
+            <div class="screenshot-notice">
+                <p>📸 <strong>Important:</strong> Please take a screenshot of this confirmation page!</p>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="social-media-section">
+                <h3>Confirm Your Slot</h3>
+                <p class="social-instruction">
+                    Please send your registration screenshot to us on <strong>WhatsApp</strong> or <strong>Instagram</strong> to confirm your tournament slot.
+                </p>
+                
+                <!-- Social Media Buttons -->
+                <div class="social-buttons">
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/1234567890?text=Hi%2C%20I%20have%20registered%20for%20the%20Free%20Fire%20Tournament" 
+                       target="_blank" 
+                       class="social-btn whatsapp">
+                        <span class="social-icon">📱</span>
+                        WhatsApp
+                    </a>
+
+                    <!-- Instagram Button -->
+                    <a href="https://www.instagram.com/your_tournament_page" 
+                       target="_blank" 
+                       class="social-btn instagram">
+                        <span class="social-icon">📷</span>
+                        Instagram
+                    </a>
+
+                    <!-- Facebook Button -->
+                    <a href="https://www.facebook.com/your_tournament_page" 
+                       target="_blank" 
+                       class="social-btn facebook">
+                        <span class="social-icon">👍</span>
+                        Facebook
+                    </a>
+
+                    <!-- TikTok Button -->
+                    <a href="https://www.tiktok.com/@your_tournament_page" 
+                       target="_blank" 
+                       class="social-btn tiktok">
+                        <span class="social-icon">🎵</span>
+                        TikTok
+                    </a>
+
+                    <!-- Snapchat Button -->
+                    <a href="https://www.snapchat.com/add/your_tournament_page" 
+                       target="_blank" 
+                       class="social-btn snapchat">
+                        <span class="social-icon">👻</span>
+                        Snapchat
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Free Fire Tournament. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ========================================
+        // WAIT FOR DOM TO LOAD
+        // ========================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ========================================
+            // GET REFERENCES TO HTML ELEMENTS
+            // ========================================
+            
+            // Get the registration form element
+            const registrationForm = document.getElementById('registrationForm');
+            
+            // Get the registration section (contains the form)
+            const registrationSection = document.getElementById('registrationSection');
+            
+            // Get the confirmation section (hidden initially)
+            const confirmationSection = document.getElementById('confirmationSection');
+            
+            // Get input fields from the form
+            const playerNameInput = document.getElementById('playerName');
+            const freeFireUIDInput = document.getElementById('freeFireUID');
+            const phoneNumberInput = document.getElementById('phoneNumber');
+            
+            // Get display elements in the confirmation section
+            const displayPlayerName = document.getElementById('displayPlayerName');
+            const displayUID = document.getElementById('displayUID');
+            const displayPhone = document.getElementById('displayPhone');
+            
+            
+            // ========================================
+            // FORM SUBMISSION HANDLER
+            // ========================================
+            
+            // Add event listener to handle form submission
+            registrationForm.addEventListener('submit', function(event) {
+                
+                // Prevent the default form submission behavior
+                // (which would reload the page)
+                event.preventDefault();
+                
+                // ========================================
+                // GET USER INPUT VALUES
+                // ========================================
+                
+                // Get the values entered by the user
+                const playerName = playerNameInput.value.trim();
+                const freeFireUID = freeFireUIDInput.value.trim();
+                const phoneNumber = phoneNumberInput.value.trim();
+                
+                
+                // ========================================
+                // BASIC VALIDATION
+                // ========================================
+                
+                // Check if all fields are filled
+                if (!playerName || !freeFireUID || !phoneNumber) {
+                    alert('Please fill in all fields!');
+                    return; // Stop execution if validation fails
+                }
+                
+                // Validate UID format (should be 10-12 digits)
+                if (!/^\d{10,12}$/.test(freeFireUID)) {
+                    alert('Please enter a valid Free Fire UID (10-12 digits)');
+                    return;
+                }
+                
+                // Validate phone number format (should be 10-15 digits)
+                if (!/^\d{10,15}$/.test(phoneNumber)) {
+                    alert('Please enter a valid phone number (10-15 digits)');
+                    return;
+                }
+                
+                
+                // ========================================
+                // DISPLAY USER DATA IN CONFIRMATION
+                // ========================================
+                
+                // Set the user's details in the confirmation section
+                displayPlayerName.textContent = playerName;
+                displayUID.textContent = freeFireUID;
+                displayPhone.textContent = phoneNumber;
+                
+                
+                // ========================================
+                // TOGGLE SECTIONS
+                // ========================================
+                
+                // Hide the registration form section
+                registrationSection.classList.add('hidden');
+                
+                // Show the confirmation section
+                confirmationSection.classList.remove('hidden');
+                
+                // Scroll to the top of the page smoothly
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                
+                // ========================================
+                // OPTIONAL: SAVE TO LOCAL STORAGE
+                // ========================================
+                
+                // Save registration data to browser's local storage
+                // This allows the data to persist even if the page is refreshed
+                // Note: This is optional and only stores data locally in the browser
+                
+                const registrationData = {
+                    playerName: playerName,
+                    freeFireUID: freeFireUID,
+                    phoneNumber: phoneNumber,
+                    registrationDate: new Date().toISOString()
+                };
+                
+                // Store data in localStorage as a JSON string
+                localStorage.setItem('freeFireRegistration', JSON.stringify(registrationData));
+                
+                // Log success message to console (for debugging)
+                console.log('Registration successful!', registrationData);
+            });
+            
+            
+            // ========================================
+            // OPTIONAL: CHECK FOR EXISTING REGISTRATION
+            // ========================================
+            
+            // Check if user has already registered (data exists in localStorage)
+            const existingRegistration = localStorage.getItem('freeFireRegistration');
+            
+            if (existingRegistration) {
+                // Parse the stored JSON data
+                const data = JSON.parse(existingRegistration);
+                
+                // Optionally, you can uncomment the code below to automatically
+                // show the confirmation page if the user has already registered
+                
+                /*
+                displayPlayerName.textContent = data.playerName;
+                displayUID.textContent = data.freeFireUID;
+                displayPhone.textContent = data.phoneNumber;
+                registrationSection.classList.add('hidden');
+                confirmationSection.classList.remove('hidden');
+                */
+                
+                // For now, just log to console
+                console.log('Found existing registration:', data);
+            }
+            
+            
+            // ========================================
+            // INPUT FORMATTING (OPTIONAL ENHANCEMENT)
+            // ========================================
+            
+            // Auto-format UID input (only allow numbers)
+            freeFireUIDInput.addEventListener('input', function(e) {
+                // Remove any non-numeric characters
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Limit to 12 characters
+                if (this.value.length > 12) {
+                    this.value = this.value.slice(0, 12);
+                }
+            });
+            
+            // Auto-format phone number input (only allow numbers)
+            phoneNumberInput.addEventListener('input', function(e) {
+                // Remove any non-numeric characters
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Limit to 15 characters
+                if (this.value.length > 15) {
+                    this.value = this.value.slice(0, 15);
+                }
+            });
+            
+            
+            // ========================================
+            // PREVENT MULTIPLE SUBMISSIONS (OPTIONAL)
+            // ========================================
+            
+            // Add a flag to track if form is being submitted
+            let isSubmitting = false;
+            
+            registrationForm.addEventListener('submit', function(event) {
+                if (isSubmitting) {
+                    event.preventDefault();
+                    return;
+                }
+                isSubmitting = true;
+                
+                // Reset the flag after a delay (in case user wants to go back)
+                setTimeout(function() {
+                    isSubmitting = false;
+                }, 2000);
+            });
+            
+        });
+
+
+        // ========================================
+        // HELPER FUNCTIONS
+        // ========================================
+
+        /**
+         * Function to clear localStorage (for testing purposes)
+         * You can call this from browser console: clearRegistration()
+         */
+        function clearRegistration() {
+            localStorage.removeItem('freeFireRegistration');
+            console.log('Registration data cleared!');
+            // Optionally reload the page
+            // location.reload();
+        }
+
+        /**
+         * Function to get registration data from localStorage
+         * You can call this from browser console: getRegistration()
+         */
+        function getRegistration() {
+            const data = localStorage.getItem('freeFireRegistration');
+            if (data) {
+                console.log('Registration Data:', JSON.parse(data));
+                return JSON.parse(data);
+            } else {
+                console.log('No registration found');
+                return null;
+            }
+        }
+
+        // Make functions available globally for console testing
+        window.clearRegistration = clearRegistration;
+        window.getRegistration = getRegistration;
+    </script>
+</body>
+</html>
