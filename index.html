@@ -41,27 +41,45 @@
 
         .header {
             text-align: center;
-            padding: 30px 0;
-            background: linear-gradient(135deg, #ff6b00 0%, #ff0844 100%);
-            border-radius: 15px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 30px rgba(255, 8, 68, 0.3);
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b00, #ff0844, #ff6b00);
         }
 
         .logo h1 {
-            font-size: 2.5rem;
-            font-weight: bold;
+            font-size: 2.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            margin-bottom: 5px;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ff6b00 0%, #ff0844 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 8px rgba(255, 107, 0, 0.3));
         }
 
         .logo p {
-            font-size: 1rem;
-            letter-spacing: 2px;
-            opacity: 0.9;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            color: #aaaaaa;
             text-transform: uppercase;
+            font-weight: 500;
         }
 
         /* ========================================
@@ -69,27 +87,29 @@
            ======================================== */
 
         .registration-section {
-            background: rgba(26, 26, 46, 0.8);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 107, 0, 0.2);
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 107, 0, 0.15);
         }
 
         .section-title {
-            font-size: 2rem;
+            font-size: 1.8rem;
             text-align: center;
-            margin-bottom: 10px;
-            color: #ff6b00;
+            margin-bottom: 12px;
+            color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            font-weight: 600;
         }
 
         .subtitle {
             text-align: center;
-            color: #cccccc;
-            margin-bottom: 30px;
-            font-size: 0.95rem;
+            color: #999999;
+            margin-bottom: 35px;
+            font-size: 0.92rem;
+            font-weight: 400;
         }
 
         /* ========================================
@@ -109,32 +129,94 @@
         }
 
         .form-group label {
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #ff6b00;
+            color: #cccccc;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            margin-bottom: 2px;
         }
 
         .form-group input {
-            padding: 15px;
-            border: 2px solid rgba(255, 107, 0, 0.3);
-            background: rgba(10, 10, 10, 0.6);
-            border-radius: 8px;
+            padding: 16px 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 6px;
             color: #ffffff;
-            font-size: 1rem;
+            font-size: 0.98rem;
             transition: all 0.3s ease;
+            font-weight: 400;
         }
 
         .form-group input:focus {
             outline: none;
             border-color: #ff6b00;
-            box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
-            background: rgba(10, 10, 10, 0.8);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+            background: rgba(0, 0, 0, 0.6);
         }
 
         .form-group input::placeholder {
+            color: #666666;
+            font-weight: 300;
+        }
+
+        .form-group select {
+            padding: 16px 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.98rem;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b00;
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
             color: #888888;
+            margin-top: 6px;
+            display: block;
+            font-style: italic;
+        }
+
+        .tournament-info {
+            background: rgba(255, 107, 0, 0.08);
+            padding: 18px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            margin-top: 5px;
+        }
+
+        .tournament-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .tournament-info p strong {
+            color: #ff6b00;
+            font-weight: 600;
+        }
+
+        .info-note {
+            font-size: 0.82rem !important;
+            color: #aaaaaa !important;
+            margin-top: 8px !important;
         }
 
         /* ========================================
@@ -142,25 +224,24 @@
            ======================================== */
 
         .submit-btn {
-            padding: 18px;
+            padding: 17px 24px;
             background: linear-gradient(135deg, #ff6b00 0%, #ff0844 100%);
             color: #ffffff;
             border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: bold;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 10px;
-            box-shadow: 0 5px 20px rgba(255, 8, 68, 0.4);
+            margin-top: 15px;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.25);
         }
 
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 8, 68, 0.6);
-            background: linear-gradient(135deg, #ff7b10 0%, #ff1854 100%);
+            box-shadow: 0 6px 30px rgba(255, 107, 0, 0.4);
         }
 
         .submit-btn:active {
@@ -172,11 +253,11 @@
            ======================================== */
 
         .confirmation-section {
-            background: rgba(26, 26, 46, 0.8);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 107, 0, 0.2);
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 107, 0, 0.15);
         }
 
         /* Hidden class for toggling visibility */
@@ -190,17 +271,17 @@
 
         .congrats-message {
             text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1) 0%, rgba(0, 200, 0, 0.1) 100%);
-            border-radius: 10px;
-            border: 2px solid rgba(0, 255, 0, 0.3);
+            margin-bottom: 35px;
+            padding: 30px 25px;
+            background: rgba(0, 200, 0, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 0, 0.15);
         }
 
         .success-icon {
-            font-size: 4rem;
-            color: #00ff00;
-            margin-bottom: 15px;
+            font-size: 3.5rem;
+            color: #00ff88;
+            margin-bottom: 18px;
             animation: pulse 2s infinite;
         }
 
@@ -210,22 +291,24 @@
                 opacity: 1;
             }
             50% {
-                transform: scale(1.1);
-                opacity: 0.8;
+                transform: scale(1.05);
+                opacity: 0.85;
             }
         }
 
         .congrats-message h2 {
-            font-size: 2rem;
-            color: #00ff00;
-            margin-bottom: 10px;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 12px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            font-weight: 600;
         }
 
         .congrats-message p {
-            color: #cccccc;
-            font-size: 1rem;
+            color: #aaaaaa;
+            font-size: 0.95rem;
+            font-weight: 400;
         }
 
         /* ========================================
@@ -233,28 +316,29 @@
            ======================================== */
 
         .registration-details {
-            background: rgba(10, 10, 10, 0.6);
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(255, 107, 0, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .registration-details h3 {
-            font-size: 1.3rem;
-            color: #ff6b00;
-            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 25px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             text-align: center;
+            font-weight: 600;
         }
 
         .detail-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .detail-item:last-child {
@@ -262,22 +346,26 @@
         }
 
         .detail-label {
-            font-weight: 600;
-            color: #aaaaaa;
-            font-size: 0.95rem;
+            font-weight: 500;
+            color: #888888;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .detail-value {
             color: #ffffff;
-            font-weight: bold;
-            font-size: 1rem;
+            font-weight: 600;
+            font-size: 0.98rem;
         }
 
         .status-pending {
-            color: #ffaa00;
-            background: rgba(255, 170, 0, 0.1);
-            padding: 5px 12px;
-            border-radius: 5px;
+            color: #ffbb00;
+            background: rgba(255, 187, 0, 0.08);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 187, 0, 0.2);
         }
 
         /* ========================================
@@ -285,22 +373,24 @@
            ======================================== */
 
         .screenshot-notice {
-            background: linear-gradient(135deg, rgba(255, 170, 0, 0.15) 0%, rgba(255, 107, 0, 0.15) 100%);
-            padding: 20px;
-            border-radius: 10px;
+            background: rgba(255, 170, 0, 0.06);
+            padding: 22px 25px;
+            border-radius: 8px;
             text-align: center;
-            margin-bottom: 25px;
-            border: 2px solid rgba(255, 170, 0, 0.4);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 170, 0, 0.2);
         }
 
         .screenshot-notice p {
-            font-size: 1rem;
-            color: #ffffff;
+            font-size: 0.93rem;
+            color: #dddddd;
             line-height: 1.6;
+            font-weight: 400;
         }
 
         .screenshot-notice strong {
-            color: #ffaa00;
+            color: #ffbb00;
+            font-weight: 600;
         }
 
         /* ========================================
@@ -308,31 +398,34 @@
            ======================================== */
 
         .social-media-section {
-            background: rgba(10, 10, 10, 0.6);
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 107, 0, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .social-media-section h3 {
-            font-size: 1.3rem;
-            color: #ff6b00;
-            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 18px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             text-align: center;
+            font-weight: 600;
         }
 
         .social-instruction {
             text-align: center;
-            color: #cccccc;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-            line-height: 1.6;
+            color: #aaaaaa;
+            margin-bottom: 28px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 400;
         }
 
         .social-instruction strong {
             color: #ffffff;
+            font-weight: 600;
         }
 
         /* ========================================
@@ -350,28 +443,31 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 15px;
-            border-radius: 8px;
+            padding: 14px 18px;
+            border-radius: 6px;
             text-decoration: none;
             color: #ffffff;
-            font-weight: bold;
-            font-size: 0.95rem;
+            font-weight: 600;
+            font-size: 0.88rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .social-icon {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
         }
 
         /* Individual Social Media Colors */
         .whatsapp {
-            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            background: #25d366;
         }
 
         .whatsapp:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(37, 211, 102, 0.35);
+            background: #22c55e;
         }
 
         .instagram {
@@ -379,36 +475,40 @@
         }
 
         .instagram:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(221, 42, 123, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(221, 42, 123, 0.35);
         }
 
         .facebook {
-            background: linear-gradient(135deg, #1877f2 0%, #0d5dbf 100%);
+            background: #1877f2;
         }
 
         .facebook:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(24, 119, 242, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(24, 119, 242, 0.35);
+            background: #1664d8;
         }
 
         .tiktok {
-            background: linear-gradient(135deg, #000000 0%, #ee1d52 50%, #69c9d0 100%);
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .tiktok:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(238, 29, 82, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(238, 29, 82, 0.35);
+            background: #1a1a1a;
         }
 
         .snapchat {
-            background: linear-gradient(135deg, #fffc00 0%, #f7d21d 100%);
+            background: #fffc00;
             color: #000000;
         }
 
         .snapchat:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 252, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(255, 252, 0, 0.35);
+            background: #f4ed00;
         }
 
         /* ========================================
@@ -417,10 +517,12 @@
 
         .footer {
             text-align: center;
-            padding: 30px 0;
-            color: #888888;
-            font-size: 0.9rem;
-            margin-top: 30px;
+            padding: 35px 0;
+            color: #666666;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
         }
 
         /* ========================================
@@ -433,28 +535,28 @@
             }
 
             .header {
-                padding: 20px 15px;
+                padding: 30px 18px;
             }
 
             .logo h1 {
-                font-size: 2rem;
+                font-size: 2.2rem;
             }
 
             .logo p {
-                font-size: 0.85rem;
+                font-size: 0.82rem;
             }
 
             .registration-section,
             .confirmation-section {
-                padding: 20px;
+                padding: 25px;
             }
 
             .section-title {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
             }
 
             .congrats-message h2 {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
             }
 
             .success-icon {
@@ -462,12 +564,12 @@
             }
 
             .form-group input {
-                padding: 12px;
+                padding: 14px 16px;
             }
 
             .submit-btn {
-                padding: 15px;
-                font-size: 1rem;
+                padding: 15px 20px;
+                font-size: 0.95rem;
             }
 
             .social-buttons {
@@ -478,7 +580,7 @@
             .detail-item {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 5px;
+                gap: 6px;
             }
 
             .detail-value {
@@ -488,27 +590,27 @@
 
         @media (max-width: 480px) {
             .logo h1 {
-                font-size: 1.7rem;
-                letter-spacing: 2px;
+                font-size: 1.9rem;
+                letter-spacing: 3px;
             }
 
             .section-title {
-                font-size: 1.4rem;
+                font-size: 1.3rem;
             }
 
             .subtitle {
-                font-size: 0.85rem;
+                font-size: 0.84rem;
             }
 
             .registration-section,
             .confirmation-section {
-                padding: 15px;
+                padding: 20px;
             }
 
             .screenshot-notice,
             .registration-details,
             .social-media-section {
-                padding: 15px;
+                padding: 20px;
             }
         }
     </style>
@@ -531,6 +633,32 @@
             <p class="subtitle">Fill in your details to join the tournament</p>
             
             <form id="registrationForm" class="registration-form">
+                <!-- Registration Type Selection -->
+                <div class="form-group">
+                    <label for="registrationType">Registration Type</label>
+                    <select 
+                        id="registrationType" 
+                        name="registrationType" 
+                        required
+                    >
+                        <option value="">Select registration type</option>
+                        <option value="solo">Register Alone (Solo)</option>
+                        <option value="squad">Register with Squad</option>
+                    </select>
+                </div>
+
+                <!-- Squad Name Field (Hidden by default) -->
+                <div class="form-group" id="squadNameGroup" style="display: none;">
+                    <label for="squadName">Squad Name</label>
+                    <input 
+                        type="text" 
+                        id="squadName" 
+                        name="squadName" 
+                        placeholder="Enter your squad/team name"
+                    >
+                    <small class="form-hint">Your squad must have exactly 3 players (including you)</small>
+                </div>
+
                 <!-- Player Name Field -->
                 <div class="form-group">
                     <label for="playerName">Player Name</label>
@@ -571,6 +699,12 @@
                     >
                 </div>
 
+                <!-- Tournament Info Notice -->
+                <div class="tournament-info">
+                    <p><strong>Tournament Format:</strong> 7 Squads • 3 Players per Squad</p>
+                    <p class="info-note">If registering with a squad, make sure all 3 teammates register with the same squad name</p>
+                </div>
+
                 <!-- Submit Button -->
                 <button type="submit" class="submit-btn">
                     Register Now 🎮
@@ -590,6 +724,14 @@
             <!-- Registration Details -->
             <div class="registration-details">
                 <h3>Registration Details</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Registration Type:</span>
+                    <span class="detail-value" id="displayRegistrationType"></span>
+                </div>
+                <div class="detail-item" id="squadNameDisplay" style="display: none;">
+                    <span class="detail-label">Squad Name:</span>
+                    <span class="detail-value" id="displaySquadName"></span>
+                </div>
                 <div class="detail-item">
                     <span class="detail-label">Player Name:</span>
                     <span class="detail-value" id="displayPlayerName"></span>
@@ -623,7 +765,7 @@
                 <!-- Social Media Buttons -->
                 <div class="social-buttons">
                     <!-- WhatsApp Button -->
-                    <a href="https://wa.me/1234567890?text=Hi%2C%20I%20have%20registered%20for%20the%20Free%20Fire%20Tournament" 
+                    <a href="https://wa.me/2349032652836?text=Hi%2C%20I%20have%20registered%20for%20the%20Free%20Fire%20Tournament" 
                        target="_blank" 
                        class="social-btn whatsapp">
                         <span class="social-icon">📱</span>
@@ -631,7 +773,7 @@
                     </a>
 
                     <!-- Instagram Button -->
-                    <a href="https://www.instagram.com/your_tournament_page" 
+                    <a href="https://www.instagram.com/cheetah.6787863" 
                        target="_blank" 
                        class="social-btn instagram">
                         <span class="social-icon">📷</span>
@@ -639,7 +781,7 @@
                     </a>
 
                     <!-- Facebook Button -->
-                    <a href="https://www.facebook.com/your_tournament_page" 
+                    <a href="https://www.facebook.com/treanz.smith" 
                        target="_blank" 
                        class="social-btn facebook">
                         <span class="social-icon">👍</span>
@@ -647,7 +789,7 @@
                     </a>
 
                     <!-- TikTok Button -->
-                    <a href="https://www.tiktok.com/@your_tournament_page" 
+                    <a href="https://www.tiktok.com/@trz_002" 
                        target="_blank" 
                        class="social-btn tiktok">
                         <span class="social-icon">🎵</span>
@@ -655,7 +797,7 @@
                     </a>
 
                     <!-- Snapchat Button -->
-                    <a href="https://www.snapchat.com/add/your_tournament_page" 
+                    <a href="https://www.snapchat.com/add/treanzid" 
                        target="_blank" 
                        class="social-btn snapchat">
                         <span class="social-icon">👻</span>
@@ -692,14 +834,37 @@
             const confirmationSection = document.getElementById('confirmationSection');
             
             // Get input fields from the form
+            const registrationTypeInput = document.getElementById('registrationType');
+            const squadNameGroup = document.getElementById('squadNameGroup');
+            const squadNameInput = document.getElementById('squadName');
             const playerNameInput = document.getElementById('playerName');
             const freeFireUIDInput = document.getElementById('freeFireUID');
             const phoneNumberInput = document.getElementById('phoneNumber');
             
             // Get display elements in the confirmation section
+            const displayRegistrationType = document.getElementById('displayRegistrationType');
+            const squadNameDisplay = document.getElementById('squadNameDisplay');
+            const displaySquadName = document.getElementById('displaySquadName');
             const displayPlayerName = document.getElementById('displayPlayerName');
             const displayUID = document.getElementById('displayUID');
             const displayPhone = document.getElementById('displayPhone');
+            
+            
+            // ========================================
+            // REGISTRATION TYPE TOGGLE
+            // ========================================
+            
+            // Show/hide squad name field based on registration type
+            registrationTypeInput.addEventListener('change', function() {
+                if (this.value === 'squad') {
+                    squadNameGroup.style.display = 'flex';
+                    squadNameInput.required = true;
+                } else {
+                    squadNameGroup.style.display = 'none';
+                    squadNameInput.required = false;
+                    squadNameInput.value = '';
+                }
+            });
             
             
             // ========================================
@@ -718,6 +883,8 @@
                 // ========================================
                 
                 // Get the values entered by the user
+                const registrationType = registrationTypeInput.value;
+                const squadName = squadNameInput.value.trim();
                 const playerName = playerNameInput.value.trim();
                 const freeFireUID = freeFireUIDInput.value.trim();
                 const phoneNumber = phoneNumberInput.value.trim();
@@ -727,10 +894,16 @@
                 // BASIC VALIDATION
                 // ========================================
                 
-                // Check if all fields are filled
-                if (!playerName || !freeFireUID || !phoneNumber) {
-                    alert('Please fill in all fields!');
+                // Check if all required fields are filled
+                if (!registrationType || !playerName || !freeFireUID || !phoneNumber) {
+                    alert('Please fill in all required fields!');
                     return; // Stop execution if validation fails
+                }
+                
+                // Check if squad name is provided when registering as squad
+                if (registrationType === 'squad' && !squadName) {
+                    alert('Please enter your squad name!');
+                    return;
                 }
                 
                 // Validate UID format (should be 10-12 digits)
@@ -751,6 +924,16 @@
                 // ========================================
                 
                 // Set the user's details in the confirmation section
+                displayRegistrationType.textContent = registrationType === 'solo' ? 'Solo Registration' : 'Squad Registration';
+                
+                // Show squad name if registering as squad
+                if (registrationType === 'squad') {
+                    squadNameDisplay.style.display = 'flex';
+                    displaySquadName.textContent = squadName;
+                } else {
+                    squadNameDisplay.style.display = 'none';
+                }
+                
                 displayPlayerName.textContent = playerName;
                 displayUID.textContent = freeFireUID;
                 displayPhone.textContent = phoneNumber;
@@ -782,6 +965,8 @@
                 // Note: This is optional and only stores data locally in the browser
                 
                 const registrationData = {
+                    registrationType: registrationType,
+                    squadName: squadName || null,
                     playerName: playerName,
                     freeFireUID: freeFireUID,
                     phoneNumber: phoneNumber,
@@ -811,6 +996,11 @@
                 // show the confirmation page if the user has already registered
                 
                 /*
+                displayRegistrationType.textContent = data.registrationType === 'solo' ? 'Solo Registration' : 'Squad Registration';
+                if (data.squadName) {
+                    squadNameDisplay.style.display = 'flex';
+                    displaySquadName.textContent = data.squadName;
+                }
                 displayPlayerName.textContent = data.playerName;
                 displayUID.textContent = data.freeFireUID;
                 displayPhone.textContent = data.phoneNumber;
